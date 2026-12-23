@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRINCE KING AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e1b;color:white;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#111b30}
+header h1{color:#e8c66a;margin:5px}
+header p{color:#aab6cc;font-size:13px}
+nav{display:flex;gap:10px;padding:15px}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px;color:white;background:#25324b}
+nav button{flex:1}
+button.active{background:#b38b36;color:#080d18;font-weight:bold}
+main{padding:15px}
+.agents{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.agent{padding:16px;background:#17233a;border:1px solid #293b5b;border-radius:12px;text-align:center}
+.agent.selected{border:2px solid #e8c66a}
+.agent small{display:block;color:#aab6cc;margin-top:6px}
+#chat{margin-top:18px;background:#111b30;border-radius:14px;padding:14px}
+#messages{height:250px;overflow-y:auto;padding:8px}
+.msg{padding:11px;margin:9px 0;background:#25324b;border-radius:10px;line-height:1.5}
+.user{background:#374b70;text-align:right}
+.inputrow{display:flex;gap:8px}
+input{min-width:0;flex:1;padding:13px;border-radius:9px;border:1px solid #40516e;background:#090e1b;color:white}
+.send{background:#b38b36;color:#080d18;font-weight:bold}
+#selectedName{color:#e8c66a}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 PRINCE KING AI</h1>
+<p>YOUR PERSONAL MULTI-AGENT AI SYSTEM</p>
+</header>
+
+<nav>
+<button id="groupBtn" class="active" onclick="setMode('group')">GROUP MODE</button>
+<button id="singleBtn" onclick="setMode('single')">INDIVIDUAL MODE</button>
+</nav>
+
+<main>
+<h3>Choose Your AI Agents</h3>
+<div class="agents">
+<div class="agent selected" onclick="selectAgent('Prince',this)">👑<br>Prince<small>King AI</small></div>
+<div class="agent" onclick="selectAgent('Mayaa',this)">💗<br>Mayaa<small>News & Trends</small></div>
+<div class="agent" onclick="selectAgent('Riya',this)">💜<br>Riya<small>Video Creator</small></div>
+<div class="agent" onclick="selectAgent('Tanu',this)">💖<br>Tanu<small>Video Editor</small></div>
+<div class="agent" onclick="selectAgent('Neha',this)">💙<br>Neha<small>Phone Assistant</small></div>
+</div>
+
+<section id="chat">
+<h3 id="chatTitle">Group Chat</h3>
+<p>Talking with: <span id="selectedName">All Five Agents</span></p>
+<div id="messages">
+<div class="msg">Welcome! I am Prince King AI. Your AI team is ready. 👑</div>
+</div>
+<div class="inputrow">
+<input id="message" placeholder="Write your message..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button class="send" onclick="sendMessage()">SEND</button>
+</div>
+</section>
+</main>
+
+<script>
+let mode='group';
+let selected='Prince';
+
+function setMode(m){
+mode=m;
+document.getElementById('groupBtn').classList.toggle('active',m==='group');
+document.getElementById('singleBtn').classList.toggle('active',m==='single');
+document.getElementById('chatTitle').textContent=m==='group'?'Group Chat':'Individual Chat';
+document.getElementById('selectedName').textContent=m==='group'?'All Five Agents':selected;
+}
+
+function selectAgent(name,el){
+selected=name;
+document.querySelectorAll('.agent').forEach(a=>a.classList.remove('selected'));
+el.classList.add('selected');
+if(mode==='single'){
+document.getElementById('selectedName').textContent=name;
+}
+}
+
+function sendMessage(){
+let input=document.getElementById('message');
+let value=input.value.trim();
+if(!value)return;
+let messages=document.getElementById('messages');
+messages.innerHTML+=`<div class="msg user"></div>`;
+messages.lastElementChild.textContent=value;
+messages.scrollTop=messages.scrollHeight;
+input.value='';
+let reply=document.createElement('div');
+reply.className='msg';
+reply.textContent='Chat interface ready. AI connection will be added in the next development step.';
+messages.appendChild(reply);
+messages.scrollTop=messages.scrollHeight;
+}
+</script>
+</body>
+</html>
